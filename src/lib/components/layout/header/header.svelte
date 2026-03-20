@@ -20,7 +20,7 @@
 			<p class="text-2xl">Quickstart</p>
 		</AppBar.Headline>
 		<AppBar.Trail>
-			{#if authStore.state?.data}
+			{#if authStore.state?.data?.user}
 				{@const authData = authStore.state.data}
 
 				<button class="m-0 btn" onclick={async () => await authClient.signOut()}>

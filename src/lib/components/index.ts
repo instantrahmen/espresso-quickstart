@@ -1,3 +1,4 @@
-// Shared components go here. These components should ideally be stateless and reusable across the app.
-// If a component is specific to a feature, it should go in that feature's folder instead.
-// Shared components should not depend on any feature-specific code. They may depend on other shared components if needed, batch out for circular dependencies!
+// All non-feature-specific components should go somewhere within this directory.
+// ./ui/* - stateless UI components (buttons, input elements, etc)
+// ./layout/* - layout components, such as any navbar/sidebars, dashboards, shared page layouts, etc.
+// ./* Any component that doesn't fit anywhere else can go here, but consider whether or not it should be broken out into its own feature first.

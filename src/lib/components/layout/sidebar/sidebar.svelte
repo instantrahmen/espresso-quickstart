@@ -1,10 +1,8 @@
 <script module lang="ts">
-	// import 
-	export type Link = {
-		label: string;
-		href: string;
-		icon: LucideIcon;
-	};
+	export interface Props {
+		links: NavLinks;
+		children?: Snippet;
+	}
 </script>
 
 <script lang="ts">
@@ -16,28 +14,19 @@
 		SettingsIcon,
 		SkullIcon,
 		TvIcon,
-		
 	} from '@lucide/svelte';
 	import { Navigation } from '@skeletonlabs/skeleton-svelte';
-	import type { Snippet } from 'svelte';
+	import type { Component, Snippet } from 'svelte';
 	import { initializeSidebarStore, useSidebarStore } from './sidebar-state.svelte';
+	import type { NavLinks } from './sidebar-types';
 
-	const { children }: { children?: Snippet } = $props();
+	const { children, links }: Props = $props();
 
 	initializeSidebarStore({
 		isOpen: true,
 	});
 
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	let sbStore = useSidebarStore();
-
-	const linksSidebar = {
-		general: [
-			{ label: 'Home', href: resolve('/app'), icon: BookIcon },
-			{ label: 'Movies', href: '/#', icon: PopcornIcon },
-			{ label: 'Television', href: '/#', icon: TvIcon },
-		],
-	};
 </script>
 
 <div class="grid h-full w-full grid-cols-[auto_1fr] items-stretch border border-surface-200-800">
@@ -57,11 +46,11 @@
 					</Navigation.TriggerAnchor>
 				</Navigation.Menu>
 			</Navigation.Group>
-			{#each Object.entries(linksSidebar) as [category, links] (category)}
+			{#each Object.entries(links) as [category, categoryLinks] (category)}
 				<Navigation.Group>
 					<Navigation.Label class="pl-2 capitalize">{category}</Navigation.Label>
 					<Navigation.Menu>
-						{#each links as link (link)}
+						{#each categoryLinks as link (link)}
 							{@const Icon = link.icon}
 							<Navigation.TriggerAnchor href={link.href} title={link.label} aria-label={link.label}>
 								<Icon class="size-4" />
