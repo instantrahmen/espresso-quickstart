@@ -1,11 +1,11 @@
 import { resolve } from '$app/paths';
-import type { NavLinks } from '$lib/components/layout/sidebar/sidebar-types';
-import { BookIcon, PopcornIcon, TvIcon } from '@lucide/svelte';
+import type { NavLinks } from '$lib/components/layout/nav/nav-types';
+import { HouseIcon, HeartIcon, Settings2Icon } from '@lucide/svelte';
 
 export const NAV_LINKS: NavLinks = {
 	general: [
-		{ label: 'Home', href: resolve('/app'), icon: BookIcon },
-		{ label: 'Movies', href: '/#', icon: PopcornIcon },
-		{ label: 'Television', href: '/#', icon: TvIcon },
+		{ label: 'Home', href: '/app', icon: HouseIcon, showTab: true },
+		{ label: 'Favorites', href: '/app/favorites', icon: HeartIcon, showTab: true },
+		{ label: 'Settings', href: '/app/settings', icon: Settings2Icon, showTab: true },
 	],
 };

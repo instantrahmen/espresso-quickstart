@@ -2,11 +2,35 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
-@import '@skeletonlabs/skeleton';
-@import '@skeletonlabs/skeleton-svelte';
-@import '@skeletonlabs/skeleton/themes/cerberus';
-@import '@skeletonlabs/skeleton/themes/catppuccin';
+@plugin 'daisyui' {
+	themes:
+		valentine --default,
+		dark --prefersdark;
+}
 
 @theme {
+	/* Discord's blurple color for OAuth buttons */
 	--color-blurple: #5865f2;
+}
+
+body {
+	background: linear-gradient(135deg, var(--color-base-300) 0%, var(--color-primary) 500%);
+}
+
+@layer components {
+	/* Daisy UI does come with its own dock component, but I'm not a fan of how it's organized or styled */
+	.glass-dock {
+		@apply @container absolute bottom-0 left-0 flex w-full justify-center p-2 text-sm;
+
+		nav {
+			@apply relative flex w-full max-w-md items-center justify-around rounded-full bg-base-100/90 p-1 shadow-sm backdrop-blur-3xl;
+			& > * {
+				@apply relative w-full p-1;
+				& .dock-active-indicator {
+					@apply absolute top-0 left-0 h-full w-full rounded-full bg-base-300;
+					z-index: -1;
+				}
+			}
+		}
+	}
 }
